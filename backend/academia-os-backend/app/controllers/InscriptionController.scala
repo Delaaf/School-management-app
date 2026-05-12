@@ -27,13 +27,33 @@ class InscriptionController @Inject()(
 
   def inscrire(): Action[JsValue] = Action(parse.json).async { request =>
     request.body.validate[CreerInscriptionRequest] match {
-      case JsError(_) =>
-        Future.successful(BadRequest(Json.obj("succes" -> false, "message" -> "Données invalides")))
+      case JsError(errors) =>
+        Future.successful(BadRequest(Json.obj(
+          "succes"  -> false,
+          "message" -> "Données invalides",
+          "details" -> JsError.toJson(errors)
+        )))
+
       case JsSuccess(req, _) =>
-        service.inscrire(req).map {
-          case Right(i)  => Created(Json.obj("succes" -> true, "donnees" -> Json.toJson(i)))
-          case Left(err) => Conflict(Json.obj("succes" -> false, "message" -> err))
-        }
+        // Validation métier : tous les champs FK doivent être non vides
+        val champsVides = List(
+          req.etudiantId -> "étudiant",
+          req.filiereId  -> "filière",
+          req.niveauId   -> "niveau",
+          req.semestreId -> "semestre",
+          req.anneeUniv  -> "année universitaire"
+        ).filter { case (v, _) => v.trim.isEmpty }.map(_._2)
+
+        if (champsVides.nonEmpty)
+          Future.successful(BadRequest(Json.obj(
+            "succes"  -> false,
+            "message" -> s"Champs obligatoires manquants : ${champsVides.mkString(", ")}"
+          )))
+        else
+          service.inscrire(req).map {
+            case Right(i)  => Created(Json.obj("succes" -> true, "donnees" -> Json.toJson(i)))
+            case Left(err) => Conflict(Json.obj("succes" -> false, "message" -> err))
+          }
     }
   }
 

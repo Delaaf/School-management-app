@@ -5,7 +5,7 @@ import toast from 'react-hot-toast';
 
 export default function Login() {
   const [email,      setEmail]      = useState('admin@academia.edu');
-  const [motDePasse, setMotDePasse] = useState('Admin123!');
+  const [motDePasse, setMotDePasse] = useState('admin');
   const [chargement, setChargement] = useState(false);
   const { connexion } = useAuth();
   const navigate = useNavigate();
@@ -33,7 +33,7 @@ export default function Login() {
 
       {/* Panneau gauche — Formulaire */}
       <div style={{
-        width: 420, display: 'flex', flexDirection: 'column',
+        width: '30%', display: 'flex', flexDirection: 'column',
         justifyContent: 'center', padding: '48px 40px',
         background: 'white', boxShadow: '2px 0 20px rgba(0,0,0,0.06)'
       }}>
@@ -45,9 +45,9 @@ export default function Login() {
             justifyContent: 'center', color: 'white', fontWeight: 700, fontSize: 14
           }}>A</div>
           <div>
-            <div style={{ fontWeight: 700, fontSize: 15, color: '#0f172a' }}>AcademiaOS</div>
+            <div style={{ fontWeight: 700, fontSize: 15, color: '#0f172a' }}>e-School</div>
             <div style={{ fontSize: 10, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: 1 }}>
-              Gestion institutionnelle
+              Gestion scolaire
             </div>
           </div>
         </div>
@@ -140,10 +140,10 @@ export default function Login() {
         <h2 style={{
           fontSize: 40, fontWeight: 700, color: 'white', lineHeight: 1.2, marginBottom: 20
         }}>
-          L'excellence<br />académique à<br />portée de main.
+          L'excellence académique à<br />portée de main.
         </h2>
 
-        <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: 14, lineHeight: 1.7, maxWidth: 380 }}>
+        <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: 14, lineHeight: 1.7, maxWidth: 500 }}>
           Rejoignez des milliers d'étudiants et d'enseignants sur la plateforme
           de gestion universitaire la plus avancée du secteur. AcademiaOS simplifie
           votre parcours pour vous concentrer sur l'essentiel : apprendre et innover.

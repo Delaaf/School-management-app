@@ -71,7 +71,12 @@ PUT      /api/inscriptions/:id/annuler             controllers.InscriptionContro
 DELETE   /api/inscriptions/:id                     controllers.InscriptionController.supprimer(id:String)
 
 # Référentiels
-GET      /api/filieres                             controllers.ReferentielController.filieres()
+
+GET      /api/filieres                             controllers.FiliereController.listerTous()
+GET      /api/filieres/:id                         controllers.FiliereController.trouverParId(id:String)
+POST     /api/filieres                             controllers.FiliereController.creer()
+PUT      /api/filieres/:id                         controllers.FiliereController.modifier(id:String)
+DELETE   /api/filieres/:id                         controllers.FiliereController.supprimer(id:String)
 GET      /api/niveaux                              controllers.ReferentielController.niveaux(filiereId:String?="")
 
 # Dashboard

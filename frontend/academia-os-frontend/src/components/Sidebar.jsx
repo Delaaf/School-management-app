@@ -42,10 +42,10 @@ export default function Sidebar() {
           color: 'white', fontWeight: 700, fontSize: 13, flexShrink: 0
         }}>A</div>
         <div>
-          <div style={{ color: 'white', fontWeight: 600, fontSize: 13 }}>AcademiaOS</div>
+          <div style={{ color: 'white', fontWeight: 600, fontSize: 13 }}>e-School</div>
           <div style={{ color: 'rgba(255,255,255,0.35)', fontSize: 9,
             textTransform: 'uppercase', letterSpacing: 0.5 }}>
-            Gestion institutionnelle
+            Gestion scolaire
           </div>
         </div>
       </div>

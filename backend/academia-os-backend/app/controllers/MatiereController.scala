@@ -25,33 +25,56 @@ class MatiereController @Inject()(
     }
   }
 
-  def parFiliereEtNiveau(filiereId: String, niveauId: String): Action[AnyContent] = Action.async {
-    service.parFiliereEtNiveau(filiereId, niveauId).map { liste =>
+  def parFiliereEtNiveau(fId: String, nId: String): Action[AnyContent] = Action.async {
+    service.parFiliereEtNiveau(fId, nId).map { liste =>
       Ok(Json.obj("succes" -> true, "donnees" -> Json.toJson(liste)))
     }
   }
 
   def creer(): Action[JsValue] = Action(parse.json).async { request =>
     request.body.validate[CreerMatiereRequest] match {
-      case JsError(_) =>
-        Future.successful(BadRequest(Json.obj("succes" -> false, "message" -> "Données invalides")))
+      case JsError(errors) =>
+        Future.successful(BadRequest(Json.obj(
+          "succes"  -> false,
+          "message" -> "Données invalides",
+          "details" -> JsError.toJson(errors)
+        )))
+
       case JsSuccess(req, _) =>
-        service.creer(req).map {
-          case Right(m)  => Created(Json.obj("succes" -> true, "donnees" -> Json.toJson(m)))
-          case Left(err) => Conflict(Json.obj("succes" -> false, "message" -> err))
-        }
+        // Validation métier : filiereId et niveauId ne peuvent pas être vides
+        if (req.filiereId.trim.isEmpty || req.niveauId.trim.isEmpty)
+          Future.successful(BadRequest(Json.obj(
+            "succes"  -> false,
+            "message" -> "La filière et le niveau sont obligatoires"
+          )))
+        else
+          service.creer(req).map {
+            case Right(m)  => Created(Json.obj("succes" -> true, "donnees" -> Json.toJson(m)))
+            case Left(err) => Conflict(Json.obj("succes" -> false, "message" -> err))
+          }
     }
   }
 
   def modifier(id: String): Action[JsValue] = Action(parse.json).async { request =>
     request.body.validate[CreerMatiereRequest] match {
-      case JsError(_) =>
-        Future.successful(BadRequest(Json.obj("succes" -> false, "message" -> "Données invalides")))
+      case JsError(errors) =>
+        Future.successful(BadRequest(Json.obj(
+          "succes"  -> false,
+          "message" -> "Données invalides",
+          "details" -> JsError.toJson(errors)
+        )))
+
       case JsSuccess(req, _) =>
-        service.modifier(id, req).map {
-          case Right(m)  => Ok(Json.obj("succes" -> true, "donnees" -> Json.toJson(m)))
-          case Left(err) => BadRequest(Json.obj("succes" -> false, "message" -> err))
-        }
+        if (req.filiereId.trim.isEmpty || req.niveauId.trim.isEmpty)
+          Future.successful(BadRequest(Json.obj(
+            "succes"  -> false,
+            "message" -> "La filière et le niveau sont obligatoires"
+          )))
+        else
+          service.modifier(id, req).map {
+            case Right(m)  => Ok(Json.obj("succes" -> true, "donnees" -> Json.toJson(m)))
+            case Left(err) => BadRequest(Json.obj("succes" -> false, "message" -> err))
+          }
     }
   }
 
