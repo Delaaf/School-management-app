@@ -1,0 +1,83 @@
+# CORS
+OPTIONS  /*path                                    controllers.ApplicationController.options(path:String)
+
+# Auth
+POST     /api/auth/login                           controllers.AuthController.login()
+GET      /api/auth/me                              controllers.AuthController.me()
+
+# Étudiants
+GET      /api/etudiants                            controllers.EtudiantController.listerTous()
+GET      /api/etudiants/recherche                  controllers.EtudiantController.rechercher(q:String?="")
+GET      /api/etudiants/:id                        controllers.EtudiantController.trouverParId(id:String)
+POST     /api/etudiants                            controllers.EtudiantController.creer()
+PUT      /api/etudiants/:id                        controllers.EtudiantController.modifier(id:String)
+DELETE   /api/etudiants/:id                        controllers.EtudiantController.supprimer(id:String)
+
+# Enseignants
+GET      /api/enseignants                          controllers.EnseignantController.listerTous()
+GET      /api/enseignants/recherche                controllers.EnseignantController.rechercher(q:String?="")
+GET      /api/enseignants/:id                      controllers.EnseignantController.trouverParId(id:String)
+POST     /api/enseignants                          controllers.EnseignantController.creer()
+PUT      /api/enseignants/:id                      controllers.EnseignantController.modifier(id:String)
+DELETE   /api/enseignants/:id                      controllers.EnseignantController.supprimer(id:String)
+
+# Matières
+GET      /api/matieres                             controllers.MatiereController.listerToutes()
+GET      /api/matieres/filiere/:filiereId          controllers.MatiereController.parFiliere(filiereId:String)
+GET      /api/matieres/filiere/:fId/niveau/:nId    controllers.MatiereController.parFiliereEtNiveau(fId:String,nId:String)
+POST     /api/matieres                             controllers.MatiereController.creer()
+PUT      /api/matieres/:id                         controllers.MatiereController.modifier(id:String)
+DELETE   /api/matieres/:id                         controllers.MatiereController.supprimer(id:String)
+
+# Notes
+GET      /api/notes/etudiant/:id                   controllers.NoteController.parEtudiant(id:String)
+GET      /api/notes/bulletin/:id/:sem              controllers.NoteController.bulletin(id:String,sem:String)
+GET      /api/notes/classement                     controllers.NoteController.classement(fil:String,niv:String,sem:String)
+POST     /api/notes                                controllers.NoteController.creer()
+PUT      /api/notes/:id                            controllers.NoteController.modifier(id:String)
+
+# Absences
+GET      /api/absences/etudiant/:id                controllers.AbsenceController.parEtudiant(id:String)
+GET      /api/absences/alertes                     controllers.AbsenceController.alertes()
+POST     /api/absences                             controllers.AbsenceController.creer()
+PUT      /api/absences/:id/justifier               controllers.AbsenceController.justifier(id:String)
+
+# Paiements
+GET      /api/paiements/etudiant/:id               controllers.PaiementController.parEtudiant(id:String)
+GET      /api/paiements/rapport/:annee             controllers.PaiementController.rapport(annee:String)
+POST     /api/paiements                            controllers.PaiementController.creer()
+
+# Emploi du temps
+GET      /api/emploidutemps/semestre/:semId        controllers.EmploiDuTempsController.parSemestre(semId:String)
+GET      /api/emploidutemps/enseignant/:ensId      controllers.EmploiDuTempsController.parEnseignant(ensId:String)
+POST     /api/emploidutemps/seances                controllers.EmploiDuTempsController.creerSeance()
+PUT      /api/emploidutemps/seances/:id            controllers.EmploiDuTempsController.modifierSeance(id:String)
+DELETE   /api/emploidutemps/seances/:id            controllers.EmploiDuTempsController.supprimerSeance(id:String)
+GET      /api/emploidutemps/salles                 controllers.EmploiDuTempsController.listerSalles()
+POST     /api/emploidutemps/salles                 controllers.EmploiDuTempsController.creerSalle()
+
+# Inscriptions
+GET      /api/inscriptions                         controllers.InscriptionController.listerToutes()
+GET      /api/inscriptions/etudiant/:id            controllers.InscriptionController.parEtudiant(id:String)
+POST     /api/inscriptions                         controllers.InscriptionController.inscrire()
+PUT      /api/inscriptions/:id/annuler             controllers.InscriptionController.annuler(id:String)
+DELETE   /api/inscriptions/:id                     controllers.InscriptionController.supprimer(id:String)
+
+# Inscriptions
+GET      /api/inscriptions                         controllers.InscriptionController.listerToutes()
+GET      /api/inscriptions/etudiant/:id            controllers.InscriptionController.parEtudiant(id:String)
+POST     /api/inscriptions                         controllers.InscriptionController.inscrire()
+PUT      /api/inscriptions/:id/annuler             controllers.InscriptionController.annuler(id:String)
+DELETE   /api/inscriptions/:id                     controllers.InscriptionController.supprimer(id:String)
+
+# Référentiels
+GET      /api/filieres                             controllers.ReferentielController.filieres()
+GET      /api/niveaux                              controllers.ReferentielController.niveaux(filiereId:String?="")
+
+# Dashboard
+GET      /api/dashboard/snapshot                   controllers.DashboardController.snapshot()
+GET      /api/dashboard/stats                      controllers.DashboardController.statsPromotion(fil:String,niv:String,sem:String)
+GET      /api/dashboard/alertes                    controllers.DashboardController.alertes()
+
+# Home
+GET      /                                         controllers.HomeController.index()
